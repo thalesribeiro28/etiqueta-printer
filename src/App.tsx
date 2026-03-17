@@ -12,9 +12,9 @@ function App() {
   const [template, setTemplate] = useState<LabelTemplate>({
     width: 50, // largura padrão em mm
     height: 30, // altura padrão em mm
-    codigo: { x: 10, y: 10, fontSize: 12 },
-    produto: { x: 10, y: 30, fontSize: 14 },
-    valor: { x: 10, y: 50, fontSize: 12 }
+    codigo: { x: 2, y: 2, fontSize: 8 },
+    produto: { x: 2, y: 10, fontSize: 10 },
+    valor: { x: 2, y: 22, fontSize: 8 }
   });
 
   const handleSaveTemplate = () => {

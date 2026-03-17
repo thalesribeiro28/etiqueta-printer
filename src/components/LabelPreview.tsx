@@ -105,45 +105,39 @@ const LabelPreview: React.FC<LabelPreviewProps> = ({ data, template, onTemplateC
       <html>
         <head>
           <style>
-            @media print {
-              @page {
-                size: ${template.width}mm ${template.height}mm;
-                margin: 0 !important;
-                padding: 0 !important;
-              }
-              
-              html, body {
-                margin: 0 !important;
-                padding: 0 !important;
-                width: ${template.width}mm !important;
-                height: ${template.height}mm !important;
-                box-sizing: border-box !important;
-              }
-
-              /* Remove cabeçalhos e rodapés da impressão */
-              * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-              }
+            @page {
+              size: ${template.width}mm ${template.height}mm;
+              margin: 0;
             }
 
-            body {
+            html, body {
               margin: 0;
               padding: 0;
               width: ${template.width}mm;
               height: ${template.height}mm;
               box-sizing: border-box;
+            }
+
+            * {
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
             }
 
             .label-container {
               width: ${template.width}mm;
               height: ${template.height}mm;
               position: relative;
-              page-break-after: always;
               box-sizing: border-box;
               margin: 0;
               padding: 0;
               overflow: hidden;
+              page-break-inside: avoid;
+              break-inside: avoid;
+            }
+
+            .label-container:not(:last-child) {
+              page-break-after: always;
+              break-after: page;
             }
 
             .label-field {
